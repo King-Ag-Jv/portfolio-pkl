@@ -556,61 +556,128 @@
           </div>
         </div>
 
-        <!-- Narasi Sejarah Pendiri, Filosofi Nama & Visi Misi -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-7 space-y-5">
-            <h2 class="font-display text-xl font-bold text-zinc-950 dark:text-white flex items-center gap-2">
-              <span class="h-2.5 w-2.5 rounded-full bg-violet-600"></span>
-              <span>Perjalanan Pendiri & Lahirnya Atrem Project</span>
-            </h2>
-            <div class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+        <!-- Narasi Sejarah Pendiri, Foto Profil Pemimpin, Filosofi Nama & Visi Misi -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Kolom Kiri (7 Kolom): Judul, Kartu Profil Foto Pendiri, Narasi & Filosofi -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white flex items-center gap-2.5">
+                <span class="h-3 w-3 rounded-full bg-violet-600 ring-4 ring-violet-500/15"></span>
+                <span>Perjalanan Pendiri &amp; Lahirnya Atrem Project</span>
+              </h2>
+              <span class="font-mono text-[11px] font-semibold text-orange-500 bg-orange-500/10 border border-orange-500/20 px-2.5 py-0.5 rounded-md">
+                2014 – Sekarang
+              </span>
+            </div>
+
+            <!-- Kartu Profil Pendiri dengan Slot Foto Siap Tempel -->
+            <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-stretch gap-5 shadow-sm">
+              <!-- Frame Foto Pendiri (Aspect 4:5 / Portrait Rapi) -->
+              <div class="relative w-36 h-44 sm:w-40 sm:h-48 shrink-0 overflow-hidden rounded-xl border-2 border-violet-600/30 bg-zinc-200 dark:bg-zinc-900 shadow-md group">
+                <img
+                  src="images/halaman-profil-industri/pendiri-atrem.jpg"
+                  alt="Foto Profil Pendiri Atrem Project - I Gusti Agung Dwi Permana Merta Yoga, S.Kom., CIBIA."
+                  class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  onerror="handleImageFallback(this, 'FOTO PENDIRI', 'images/halaman-profil-industri/pendiri-atrem.jpg', 'Founder & CEO Atrem Project')"
+                />
+                <span class="absolute bottom-2 inset-x-2 rounded-md bg-zinc-950/85 backdrop-blur-sm px-2 py-0.5 text-center font-mono text-[9px] font-bold uppercase tracking-wider text-orange-400 border border-white/10">
+                  Founder &amp; Lead
+                </span>
+              </div>
+
+              <!-- Biodata & Highlight Kepemimpinan Pendiri -->
+              <div class="flex-1 flex flex-col justify-between text-center sm:text-left py-0.5">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 rounded-full bg-violet-600/10 border border-violet-500/25 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                    <i data-lucide="award" class="h-3 w-3"></i>
+                    <span>Pimpinan Perusahaan</span>
+                  </div>
+                  <h3 class="font-display text-base sm:text-lg font-extrabold text-zinc-950 dark:text-white mt-2 leading-snug">
+                    I Gusti Agung Dwi Permana Merta Yoga, S.Kom., CIBIA.
+                  </h3>
+                  <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    Founder, CEO &amp; Principal Software Architect · Atrem Project
+                  </p>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 grid grid-cols-3 gap-2 text-left">
+                  <div class="rounded-lg bg-white dark:bg-zinc-900 px-2.5 py-1.5 border border-zinc-200/70 dark:border-zinc-800">
+                    <span class="block font-mono text-[9px] uppercase text-zinc-400">Mulai Coding</span>
+                    <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400">2014–2015</span>
+                  </div>
+                  <div class="rounded-lg bg-white dark:bg-zinc-900 px-2.5 py-1.5 border border-zinc-200/70 dark:border-zinc-800">
+                    <span class="block font-mono text-[9px] uppercase text-zinc-400">Pendirian</span>
+                    <span class="font-mono text-xs font-bold text-orange-500">2018–2019</span>
+                  </div>
+                  <div class="rounded-lg bg-white dark:bg-zinc-900 px-2.5 py-1.5 border border-zinc-200/70 dark:border-zinc-800">
+                    <span class="block font-mono text-[9px] uppercase text-zinc-400">Latar Belakang</span>
+                    <span class="font-mono text-xs font-bold text-zinc-800 dark:text-zinc-200">Alumni RPL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Narasi Sejarah Terstruktur -->
+            <div class="space-y-3.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               <p>
-                Perjalanan <strong class="text-zinc-900 dark:text-zinc-200">Atrem Project</strong> berawal dari ketertarikan pendirinya, <strong class="text-zinc-900 dark:text-zinc-200">I Gusti Agung Dwi Permana Merta Yoga, S.Kom., CIBIA.</strong>, terhadap dunia pemrograman sejak tahun <span class="font-mono font-semibold text-violet-600 dark:text-violet-400">2014–2015</span>. Ketertarikan tersebut diasah lebih serius ketika menempuh pendidikan di <strong class="text-zinc-900 dark:text-zinc-200">SMK jurusan Rekayasa Perangkat Lunak (RPL)</strong>.
+                Perjalanan <strong class="text-zinc-900 dark:text-zinc-200">Atrem Project</strong> berawal dari ketertarikan pendirinya, <strong class="text-zinc-900 dark:text-zinc-200">I Gusti Agung Dwi Permana Merta Yoga, S.Kom., CIBIA.</strong>, terhadap dunia pemrograman sejak tahun <span class="font-mono font-semibold text-violet-600 dark:text-violet-400">2014–2015</span>. Ketertarikan tersebut diasah lebih mendalam ketika beliau menempuh pendidikan di <strong class="text-zinc-900 dark:text-zinc-200">SMK jurusan Rekayasa Perangkat Lunak (RPL)</strong>.
               </p>
               <p>
-                Berbekal fondasi teknis dari bangku SMK dan pengalaman menangani berbagai proyek web secara <em class="text-zinc-800 dark:text-zinc-300">freelance</em>, beliau kemudian resmi mendirikan <strong class="text-zinc-900 dark:text-zinc-200">Atrem Project pada tahun 2018–2019</strong> sebagai wadah profesional untuk membantu digitalisasi operasional UMKM serta membuka ruang pembinaan bagi talenta muda RPL.
+                Berbekal fondasi teknis yang kuat dari bangku SMK dan pengalaman menangani berbagai proyek pengembangan web secara <em class="text-zinc-800 dark:text-zinc-300">freelance</em>, beliau resmi mendirikan <strong class="text-zinc-900 dark:text-zinc-200">Atrem Project pada tahun 2018–2019</strong> sebagai wadah profesional untuk membantu digitalisasi operasional UMKM serta membina talenta muda RPL di dunia industri.
               </p>
             </div>
 
             <!-- Filosofi Nama & Logo LEGO -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4">
-                <span class="font-mono text-[11px] font-bold uppercase text-violet-600 dark:text-violet-400">Filosofi Nama "ATREM"</span>
-                <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 hover:border-violet-500/50 transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-violet-600"></span>
+                  <span class="font-mono text-[11px] font-bold uppercase text-violet-600 dark:text-violet-400">Filosofi Nama "ATREM"</span>
+                </div>
+                <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   Kata <strong>"ATREM"</strong> merupakan pembacaan terbalik dari nama pendiri, yaitu <strong>"MERTA"</strong>. Melambangkan sudut pandang kreatif dalam memecahkan masalah bisnis melalui rekayasa teknologi.
                 </p>
               </div>
-              <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4">
-                <span class="font-mono text-[11px] font-bold uppercase text-orange-500">Makna Logo LEGO</span>
-                <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 hover:border-orange-500/50 transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full bg-orange-500"></span>
+                  <span class="font-mono text-[11px] font-bold uppercase text-orange-500">Makna Logo LEGO</span>
+                </div>
+                <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                   Terinspirasi dari balok susun <strong>LEGO</strong>: komponen sistem yang presisi, modular, saling terhubung kokoh, dan fleksibel dirakit menjadi solusi perangkat lunak berskala kecil maupun besar.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Visi & Misi -->
-          <div class="lg:col-span-5 space-y-4">
-            <div class="rounded-2xl bg-zinc-950 text-white p-6 border border-zinc-800">
-              <span class="inline-block rounded-md bg-violet-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider">Visi Perusahaan</span>
-              <p class="mt-3 font-display text-base font-semibold leading-relaxed text-zinc-100">
+          <!-- Kolom Kanan (5 Kolom): Visi & Misi Perusahaan -->
+          <div class="lg:col-span-5 space-y-5 lg:sticky lg:top-24">
+            <div class="rounded-2xl bg-zinc-950 text-white p-6 border border-zinc-800 shadow-md">
+              <div class="flex items-center justify-between">
+                <span class="inline-block rounded-md bg-violet-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider">Visi Perusahaan</span>
+                <i data-lucide="compass" class="h-4 w-4 text-violet-400"></i>
+              </div>
+              <p class="mt-3.5 font-display text-base font-semibold leading-relaxed text-zinc-100">
                 "Menjadi mitra teknologi terpercaya dalam akselerasi digitalisasi UMKM dan bisnis melalui rekayasa perangkat lunak yang modular, adaptif, dan berkualitas tinggi."
               </p>
             </div>
 
             <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-6">
-              <span class="inline-block rounded-md bg-orange-500/15 border border-orange-500/30 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-500">Misi Utama</span>
-              <ul class="mt-3 space-y-2.5 text-xs text-zinc-600 dark:text-zinc-400">
+              <div class="flex items-center justify-between">
+                <span class="inline-block rounded-md bg-orange-500/15 border border-orange-500/30 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-500">Misi Utama</span>
+                <i data-lucide="target" class="h-4 w-4 text-orange-500"></i>
+              </div>
+              <ul class="mt-4 space-y-3 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 <li class="flex items-start gap-2.5">
-                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                  <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0"></span>
                   <span>Menghadirkan sistem informasi berbasis web yang tepat guna bagi pelaku UMKM dan instansi.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-violet-600 shrink-0"></span>
-                  <span>Menerapkan standar arsitektur kode bersih (clean architecture) dan pemeliharaan sistem berkelanjutan.</span>
+                  <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-violet-600 shrink-0"></span>
+                  <span>Menerapkan standar arsitektur kode bersih (<em class="text-zinc-800 dark:text-zinc-200">clean architecture</em>) dan pemeliharaan sistem berkelanjutan.</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                  <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0"></span>
                   <span>Membina siswa PKL agar siap menghadapi alur kerja nyata industri perangkat lunak.</span>
                 </li>
               </ul>
@@ -2006,7 +2073,8 @@ class PembeliController extends Controller
     │   ├── dok-kamera.png
     │   └── dok-skema-erd.png
     ├── halaman-profil-industri/
-    │   ├── logo-atrem-detail.jpg
+    │   ├── logo-industri.jpg
+    │   ├── pendiri-atrem.jpg
     │   ├── tempat-industri.png
     │   ├── projek-uiux-figma.png
     │   ├── projek-frontend-slicing.png
