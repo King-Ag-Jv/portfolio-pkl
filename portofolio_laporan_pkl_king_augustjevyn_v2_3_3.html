@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio & Laporan PKL RPL — Atrem Project | King Augustjevyn</title>
+  <meta name="description" content="Portofolio Pelaksanaan Praktik Kerja Lapangan (PKL) Rekayasa Perangkat Lunak di Atrem Project oleh King Augustjevyn (XI RPL 2)." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Code/Meta) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              purple: '#7C3AED',
+              purpleLight: '#8B5CF6',
+              orange: '#F97316',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Utility Styles */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(124, 58, 237, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(124, 58, 237, 0.65);
+    }
+
+    /* Subtle Architectural Grid Pattern */
+    .bg-grid-mono {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(113, 113, 122, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(113, 113, 122, 0.08) 1px, transparent 1px);
+    }
+    .dark .bg-grid-mono {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+
+    /* Vertical Slider Smooth Snap */
+    .vertical-slider-track {
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    .vertical-slide-item {
+      scroll-snap-align: start;
+    }
+
+    /* Hide scrollbar for clean slider strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Page transition */
+    .page-view {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dynamic Scroll Reveal */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dynamic Card Hover Elevation */
+    .dynamic-hover {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .dynamic-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -10px rgba(124, 58, 237, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased selection:bg-violet-600 selection:text-white transition-colors duration-300 bg-grid-mono">
+
+  <!-- Toast Notification (Pengganti alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3 text-xs font-mono shadow-xl transition-all">
+    <span class="h-2 w-2 rounded-full bg-orange-500 animate-ping"></span>
+    <span id="toast-msg" class="text-zinc-800 dark:text-zinc-200">Perintah berhasil disalin!</span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <button onclick="switchPage('main')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 font-display font-extrabold text-sm shadow-sm group-hover:bg-violet-600 dark:group-hover:bg-violet-500 dark:group-hover:text-white transition-colors">
+          AP
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display text-sm font-extrabold tracking-tight text-zinc-950 dark:text-white">ATREM PROJECT</span>
+            <span class="hidden sm:inline-flex items-center rounded-md bg-violet-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-violet-600 dark:text-violet-400 border border-violet-500/20">RPL · 2026</span>
+          </div>
+          <p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">King Augustjevyn · XI RPL 2</p>
+        </div>
+      </button>
+
+      <!-- Main Navigation Tabs -->
+      <nav aria-label="Navigasi Halaman" class="order-3 w-full sm:order-2 sm:w-auto flex items-center justify-between sm:justify-center gap-1 rounded-xl bg-zinc-100 dark:bg-zinc-900 p-1 border border-zinc-200 dark:border-zinc-800">
+        <button id="nav-main" onclick="switchPage('main')" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-sm">
+          <span class="font-mono text-[10px] text-violet-600 dark:text-violet-400">01</span>
+          <span>MainPage</span>
+        </button>
+        <button id="nav-industri" onclick="switchPage('industri')" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white">
+          <span class="font-mono text-[10px] text-orange-500">02</span>
+          <span>Sejarah Industri</span>
+        </button>
+        <button id="nav-backend" onclick="switchPage('backend')" class="nav-btn flex-1 sm:flex-none flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white">
+          <span class="font-mono text-[10px] text-violet-600 dark:text-violet-400">03</span>
+          <span>Tools & Hasil PKL</span>
+        </button>
+      </nav>
+
+      <!-- Action Controls (Asset Guide & Theme Toggle) -->
+      <div class="order-2 sm:order-3 flex items-center gap-2">
+        <button onclick="openAssetModal()" title="Panduan Folder Aset Lokal" class="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 py-2 text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 hover:border-orange-500/60 hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+          <i data-lucide="folder-git-2" class="h-3.5 w-3.5 text-orange-500"></i>
+          <span class="hidden md:inline">images/</span>
+        </button>
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Ubah Tema Terang/Gelap" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-violet-500/60 hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
+          <i data-lucide="sun" class="h-4 w-4 hidden dark:block text-orange-400"></i>
+          <i data-lucide="moon" class="h-4 w-4 block dark:hidden text-violet-600"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 1: MAINPAGE                                                   -->
+    <!-- ===================================================================== -->
+    <section id="page-main" class="page-view space-y-16">
+
+      <!-- SECTION 1: HERO MINIMALIS & KONTRAS TINGGI + SLIDER BRANDING -->
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          
+          <!-- Kolom Kiri: Judul Utama & Perusahaan -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-3.5 py-1.5">
+              <span class="h-2 w-2 rounded-full bg-violet-600"></span>
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">Laporan & Dokumentasi Akhir</span>
+              <span class="text-zinc-300 dark:text-zinc-700">|</span>
+              <span class="font-mono text-xs font-bold text-orange-500">2026</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.12]">
+                Portfolio Pelaksanaan Praktik Kerja Lapangan <span class="text-violet-600 dark:text-violet-400">RPL</span>
+              </h1>
+              <div class="inline-flex items-center gap-2.5 pt-1">
+                <span class="h-1 w-8 rounded-full bg-orange-500"></span>
+                <p class="font-display text-lg sm:text-xl font-extrabold tracking-wide uppercase text-zinc-900 dark:text-zinc-100">
+                  ATREM PROJECT
+                </p>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+              Dokumentasi terstruktur pelaksanaan magang industri bidang <strong class="font-semibold text-zinc-900 dark:text-zinc-200">Rekayasa Perangkat Lunak (Back-End & Web Development)</strong> yang mencakup pengenalan perusahaan, arsitektur Laravel & PHP, hingga implementasi sistem informasi berbasis web.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="switchPage('backend')" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 hover:bg-violet-700 px-5 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all">
+                <span>Eksplorasi Hasil & Kode</span>
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </button>
+              <button onclick="switchPage('industri')" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 hover:border-orange-500 px-5 py-3 text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 transition-all">
+                <span>Profil Atrem Project</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Kartu Identitas Diri Padat, Kontras Tinggi, Berderet Urut ke Bawah -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border-2 border-zinc-900 dark:border-zinc-100 bg-zinc-950 text-white dark:bg-zinc-950 p-6 shadow-lg">
+              <div class="flex items-center justify-between border-b border-zinc-800 pb-3.5 mb-4">
+                <span class="font-mono text-xs uppercase tracking-widest text-zinc-400">Identitas Peserta PKL</span>
+                <span class="inline-flex items-center gap-1.5 rounded-md bg-orange-500/15 border border-orange-500/30 px-2 py-0.5 font-mono text-[11px] font-semibold text-orange-400">
+                  VERIFIED
+                </span>
+              </div>
+
+              <!-- Daftar Identitas Berderet Urut ke Bawah -->
+              <dl class="divide-y divide-zinc-800/90 text-sm">
+                <div class="py-2.5 flex items-baseline justify-between gap-4">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400 shrink-0">Nama</dt>
+                  <dd class="font-display font-bold text-white text-right">King Augustjevyn</dd>
+                </div>
+                <div class="py-2.5 flex items-baseline justify-between gap-4">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400 shrink-0">Kelas</dt>
+                  <dd class="font-mono font-semibold text-violet-400 text-right">XI RPL 2</dd>
+                </div>
+                <div class="py-2.5 flex items-baseline justify-between gap-4">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400 shrink-0">Absen</dt>
+                  <dd class="font-mono font-semibold text-white text-right">23</dd>
+                </div>
+                <div class="py-2.5 flex items-baseline justify-between gap-4">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400 shrink-0">NIS</dt>
+                  <dd class="font-mono font-semibold text-white text-right">7468</dd>
+                </div>
+                <div class="pt-3 flex flex-col gap-1">
+                  <dt class="font-mono text-xs uppercase tracking-wider text-zinc-400">Industri</dt>
+                  <dd class="font-display font-bold text-orange-400">Atrem Project <span class="block sm:inline font-mono text-xs font-normal text-zinc-300">(24 Juli – 11 Desember 2026)</span></dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian Bawah Section 1: SLIDER DOKUMENTASI BRANDING PERUSAHAAN -->
+        <div class="mt-10 pt-8 border-t border-zinc-200 dark:border-zinc-800">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-violet-600 dark:text-violet-400 font-semibold">Company Showcase</span>
+                <span id="branding-autoplay-badge" class="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  AUTO-SLIDE
+                </span>
+              </div>
+              <h2 class="font-display text-lg font-bold text-zinc-950 dark:text-white">Slider Dokumentasi Branding Perusahaan</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="branding-counter" class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mr-2">01 / 03</span>
+              <button onclick="toggleBrandingAutoPlay()" id="branding-play-btn" title="Jeda / Putar Otomatis" aria-label="Jeda atau Putar Otomatis" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 hover:border-orange-500 text-zinc-800 dark:text-zinc-200 transition-colors">
+                <i data-lucide="pause" class="h-4 w-4"></i>
+              </button>
+              <button onclick="manualBrandingSlide(-1)" aria-label="Slide Sebelumnya" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 hover:border-violet-500 text-zinc-800 dark:text-zinc-200 transition-colors">
+                <i data-lucide="chevron-left" class="h-4 w-4"></i>
+              </button>
+              <button onclick="manualBrandingSlide(1)" aria-label="Slide Berikutnya" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 hover:border-violet-500 text-zinc-800 dark:text-zinc-200 transition-colors">
+                <i data-lucide="chevron-right" class="h-4 w-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Container Slider Branding -->
+          <div id="branding-slider-wrapper" class="group relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 shadow-sm">
+            <!-- Progress Bar Auto-Slider -->
+            <div class="absolute top-0 left-0 right-0 z-20 h-1 bg-white/15">
+              <div id="branding-progress" class="h-full w-0 bg-gradient-to-r from-violet-500 to-orange-500 transition-all duration-100 ease-linear"></div>
+            </div>
+            <div id="branding-track" class="flex transition-transform duration-500 ease-out">
+              <!-- Slide 1 -->
+              <div class="w-full shrink-0">
+                <div class="relative h-64 sm:h-80 w-full overflow-hidden">
+                  <img src="images/halaman-utama/branding-1.png" alt="Identitas & Branding Atrem Project" class="h-full w-full object-cover" onerror="handleImageFallback(this, 'ATREM PROJECT — BRAND IDENTITY', 'images/halaman-utama/branding-1.png', 'Software House & Digitalisasi UMKM Bali')" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/30 to-transparent flex flex-col justify-end p-5 sm:p-7">
+                    <span class="inline-block w-fit rounded-md bg-violet-600 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-white mb-2">images/halaman-utama/branding-1.png</span>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-white">Identitas Visual & Studio Atrem Project</h3>
+                    <p class="text-xs sm:text-sm text-zinc-300 mt-1">Pusat pengembangan perangkat lunak kustom, sistem reservasi, dan transformasi digital UMKM.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 2 -->
+              <div class="w-full shrink-0">
+                <div class="relative h-64 sm:h-80 w-full overflow-hidden">
+                  <img src="images/halaman-utama/branding-2.jpg" alt="Lingkungan Kolaborasi Tim PKL" class="h-full w-full object-cover" onerror="handleImageFallback(this, 'KOLABORASI LINTAS BATCH', 'images/halaman-utama/branding-2.png', 'Suasana Kerja Tim & Mentoring Developer')" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/30 to-transparent flex flex-col justify-end p-5 sm:p-7">
+                    <span class="inline-block w-fit rounded-md bg-orange-500 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-white mb-2">images/halaman-utama/branding-2.png</span>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-white">Lingkungan Kerja & Mentoring Lintas Batch</h3>
+                    <p class="text-xs sm:text-sm text-zinc-300 mt-1">Sesi diskusi arsitektur database, pembagian modul UI/UX, Front-End, dan Back-End Laravel.</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Slide 3 -->
+              <div class="w-full shrink-0">
+                <div class="relative h-64 sm:h-80 w-full overflow-hidden">
+                  <img src="images/halaman-utama/branding-3.png" alt="Portofolio Sistem & Produk Digital" class="h-full w-full object-cover" onerror="handleImageFallback(this, 'PRODUK DIGITAL & SOLUSI WEB', 'images/halaman-utama/branding-3.png', 'Gym, Rental Kamera & Kursus Private')" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/30 to-transparent flex flex-col justify-end p-5 sm:p-7">
+                    <span class="inline-block w-fit rounded-md bg-violet-600 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-white mb-2">images/halaman-utama/branding-3.png</span>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-white">Solusi Ekosistem Web & Aplikasi Bisnis</h3>
+                    <p class="text-xs sm:text-sm text-zinc-300 mt-1">Standar produksi kode bersih (clean code & refactoring) untuk kebutuhan operasional klien.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dots Indicators -->
+            <div id="branding-dots" class="absolute bottom-4 right-5 flex items-center gap-2">
+              <button onclick="goBrandingSlide(0)" aria-label="Slide 1" class="h-2.5 w-7 rounded-full bg-orange-500 transition-all"></button>
+              <button onclick="goBrandingSlide(1)" aria-label="Slide 2" class="h-2.5 w-2.5 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+              <button onclick="goBrandingSlide(2)" aria-label="Slide 3" class="h-2.5 w-2.5 rounded-full bg-white/40 hover:bg-white transition-all"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: LATAR BELAKANG SINGKAT & DOKUMENTASI PROJEK -->
+      <div class="space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-500">02 // Ringkasan Industri & Karya</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+              Latar Belakang Singkat & Dokumentasi Projek
+            </h2>
+          </div>
+          <button onclick="switchPage('industri')" class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-violet-600 dark:text-violet-400 hover:underline">
+            <span>Baca Sejarah Lengkap Industri</span>
+            <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Kartu Logo Industri + Latar Belakang Singkat -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 p-6 sm:p-8">
+          <!-- Slot Logo Industri dengan Fallback SVG LEGO Modular -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 p-6 text-center">
+            <div class="relative flex h-36 w-36 items-center justify-center">
+              <img src="images/halaman-utama/logo-atrem.jpg" alt="Logo Atrem Project" class="max-h-32 max-w-32 object-contain" onerror="renderLegoFallback(this)" />
+            </div>
+            <span class="mt-1 inline-flex items-center gap-1 rounded-full bg-violet-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-violet-600 dark:text-violet-400">
+              Filosofi LEGO Modular
+            </span>
+          </div>
+
+          <!-- Ringkasan Sejarah Atrem Project -->
+          <div class="lg:col-span-8 flex flex-col justify-center space-y-4">
+            <div class="inline-flex items-center gap-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-semibold text-zinc-800 dark:text-zinc-200">Est. 2018–2019</span>
+              <span>·</span>
+              <span>Founder: <strong class="text-zinc-900 dark:text-white">I Gusti Agung Dwi Permana Merta Yoga</strong></span>
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
+              Mendorong Digitalisasi UMKM & Pengembangan Perangkat Lunak Terstruktur
+            </h3>
+            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <strong class="text-zinc-900 dark:text-zinc-200">Atrem Project</strong> didirikan pada rentang tahun 2018–2019 oleh <strong class="text-zinc-900 dark:text-zinc-200">I Gusti Agung Dwi Permana Merta Yoga</strong> dengan misi utama membantu pelaku usaha dan UMKM bertransformasi ke ekosistem digital melalui aplikasi web dan sistem informasi yang efisien.
+            </p>
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Mengusung filosofi balok <strong class="text-orange-500">LEGO</strong>, setiap baris kode, relasi tabel database, dan modul antarmuka dibangun secara modular agar mudah dirakit, dikembangkan berkelanjutan, dan disesuaikan dengan kebutuhan spesifik tiap klien.
+            </p>
+          </div>
+        </div>
+
+        <!-- Galeri Foto Dokumentasi Pengerjaan Projek PKL -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Projek 1 -->
+          <article onclick="openProjectModal(0)" class="group cursor-pointer rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:border-violet-500 transition-all shadow-sm">
+            <div class="relative h-48 w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+              <img src="images/halaman-utama/dok-bioskop.png" alt="Sistem Tiket Bioskop Megaticks" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="handleImageFallback(this, 'MEGATICKS BIOSKOP', 'images/halaman-utama/dok-bioskop.png', 'Laravel · MySQL · CRUD Jadwal & Tiket')" />
+              <span class="absolute top-3 left-3 rounded-lg bg-zinc-950/80 backdrop-blur px-2.5 py-1 font-mono text-[10px] font-semibold text-violet-400">Back-End & CRUD</span>
+            </div>
+            <div class="p-5">
+              <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                Sistem Pembelian Tiket Bioskop (Megaticks)
+              </h4>
+              <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                Pengelolaan data film, studio, jadwal tayang, transaksi tiket pembeli, serta autentikasi multi-akses admin.
+              </p>
+              <div class="mt-4 flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-800">
+                <span class="font-mono text-[11px] text-zinc-500">dok-bioskop.png</span>
+                <span class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-orange-500">Detail <i data-lucide="maximize-2" class="h-3 w-3"></i></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projek 2 -->
+          <article onclick="openProjectModal(1)" class="group cursor-pointer rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:border-violet-500 transition-all shadow-sm">
+            <div class="relative h-48 w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+              <img src="images/halaman-utama/dok-kamera.png" alt="Sistem Rental Kamera VividGear Studio" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="handleImageFallback(this, 'VIVIDGEAR STUDIO', 'images/halaman-utama/dok-kamera.png', 'Multi-Role: Penyewa, Admin, Owner')" />
+              <span class="absolute top-3 left-3 rounded-lg bg-zinc-950/80 backdrop-blur px-2.5 py-1 font-mono text-[10px] font-semibold text-orange-400">Multi-Role System</span>
+            </div>
+            <div class="p-5">
+              <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                Sistem Rental Kamera (VividGear Studio)
+              </h4>
+              <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                Aplikasi penyewaan peralatan fotografi berbasis web dengan hak akses Penyewa, Admin inventaris, dan Laporan Owner.
+              </p>
+              <div class="mt-4 flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-800">
+                <span class="font-mono text-[11px] text-zinc-500">dok-kamera.png</span>
+                <span class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-orange-500">Detail <i data-lucide="maximize-2" class="h-3 w-3"></i></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projek 3 -->
+          <article onclick="openProjectModal(2)" class="group cursor-pointer rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden hover:border-violet-500 transition-all shadow-sm">
+            <div class="relative h-48 w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950">
+              <img src="images/halaman-utama/dok-skema-erd.png" alt="Sistem Booking Villa & CMS" class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="handleImageFallback(this, 'BOOKING VILLA & CMS', 'images/halaman-utama/dok-skema-erd.png', 'Reservasi Properti & Multipage Web')" />
+              <span class="absolute top-3 left-3 rounded-lg bg-zinc-950/80 backdrop-blur px-2.5 py-1 font-mono text-[10px] font-semibold text-violet-400">Web Architecture</span>
+            </div>
+            <div class="p-5">
+              <h4 class="font-display text-base font-bold text-zinc-950 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                Sistem Booking Villa & CMS Multipage
+              </h4>
+              <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                Integrasi manajemen ketersediaan kamar/villa, perhitungan durasi inap otomatis, dan struktur routing multipage.
+              </p>
+              <div class="mt-4 flex items-center justify-between pt-3 border-t border-zinc-100 dark:border-zinc-800">
+                <span class="font-mono text-[11px] text-zinc-500">dok-skema-erd.png</span>
+                <span class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-orange-500">Detail <i data-lucide="maximize-2" class="h-3 w-3"></i></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- SECTION 3: TOOLS UTAMA -->
+      <div class="space-y-6">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">03 // Ekosistem Pengembangan</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+            Tools Utama Selama Pelaksanaan PKL
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Tool 1: VS Code -->
+          <div class="dynamic-hover rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 hover:border-violet-500/70 transition-all">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 mb-4">
+              <i data-lucide="code-2" class="h-5 w-5"></i>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Code Editor</span>
+            <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white mt-0.5">Visual Studio Code</h3>
+            <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Code editor utama & environment penulisan kode PHP, Blade template, routing, serta integrasi terminal Artisan.
+            </p>
+          </div>
+
+          <!-- Tool 2: Composer & Laragon -->
+          <div class="dynamic-hover rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 hover:border-orange-500/70 transition-all">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500 mb-4">
+              <i data-lucide="server" class="h-5 w-5"></i>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Runtime & Dependency</span>
+            <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white mt-0.5">Composer & Laragon</h3>
+            <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Package manager Composer & third-party Laragon untuk pengelolaan runtime server lokal, PHP, dan cadangan database.
+            </p>
+          </div>
+
+          <!-- Tool 3: Laravel / PHP -->
+          <div class="dynamic-hover rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 hover:border-violet-500/70 transition-all">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 mb-4">
+              <i data-lucide="layers" class="h-5 w-5"></i>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Back-End Framework</span>
+            <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white mt-0.5">Laravel / PHP</h3>
+            <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Arsitektur MVC (Model-View-Controller), Eloquent ORM, validasi form, middleware autentikasi, dan manajemen rute web.
+            </p>
+          </div>
+
+          <!-- Tool 4: Tools Pendukung Lainnya -->
+          <div class="dynamic-hover rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 hover:border-orange-500/70 transition-all">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-500/10 text-orange-500 mb-4">
+              <i data-lucide="database" class="h-5 w-5"></i>
+            </div>
+            <span class="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Supporting Stack</span>
+            <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white mt-0.5">Tools Pendukung</h3>
+            <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              MySQL / HeidiSQL, perancangan ERD & DFD, ApexCharts / JS Chart untuk visualisasi data, serta Git & Code Refactoring.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 2: SEJARAH DETAIL INDUSTRI (ATREM PROJECT)                    -->
+    <!-- ===================================================================== -->
+    <section id="page-industri" class="page-view hidden space-y-16">
+
+      <!-- SECTION 1: IDENTITAS & SEJARAH DETAIL -->
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-6 mb-8">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">Halaman 02 // Profil Perusahaan</span>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+              Sejarah & Profil Detail Atrem Project
+            </h1>
+          </div>
+          <span class="rounded-xl bg-zinc-100 dark:bg-zinc-800 px-3.5 py-2 font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+            Software House · Digital Agency
+          </span>
+        </div>
+
+        <!-- Grid Visual Logo & Foto Tempat Industri -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+          <!-- Slot Logo Atrem Project -->
+          <div class="lg:col-span-4 flex flex-col justify-between rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-6">
+            <div class="flex-1 flex flex-col items-center justify-center py-4">
+              <img src="images/halaman-profil-industri/logo-industri.jpg" alt="Logo Detail Atrem Project" class="max-h-36 object-contain" onerror="renderLegoFallback(this)" />
+            </div>
+            <div class="border-t border-zinc-200 dark:border-zinc-800 pt-3 mt-3 flex items-center justify-between">
+              <span class="font-mono text-[11px] text-zinc-500">logo-atrem-detail.jpg</span>
+              <span class="font-mono text-[11px] font-bold text-orange-500">ATREM = MERTA</span>
+            </div>
+          </div>
+
+          <!-- Slot Foto Tempat / Lingkungan Industri -->
+          <div class="lg:col-span-8 relative overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 min-h-[260px]">
+            <img src="images/halaman-profil-industri/tempat-industri.webp" alt="Lingkungan & Tempat Kerja Atrem Project" class="h-full w-full object-cover" onerror="handleImageFallback(this, 'LINGKUNGAN KERJA ATREM PROJECT', 'images/halaman-profil-industri/tempat-industri.jpg', 'Workspace Pengembangan Sistem & Kolaborasi Tim')" />
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/50 to-transparent p-5">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-orange-400">images/halaman-profil-industri/tempat-industri.jpg</span>
+              <p class="font-display text-base font-bold text-white">Studio & Lingkungan Pelaksanaan PKL Atrem Project</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Narasi Sejarah Pendiri, Filosofi Nama & Visi Misi -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-5">
+            <h2 class="font-display text-xl font-bold text-zinc-950 dark:text-white flex items-center gap-2">
+              <span class="h-2.5 w-2.5 rounded-full bg-violet-600"></span>
+              <span>Perjalanan Pendiri & Lahirnya Atrem Project</span>
+            </h2>
+            <div class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p>
+                Perjalanan <strong class="text-zinc-900 dark:text-zinc-200">Atrem Project</strong> berawal dari ketertarikan pendirinya, <strong class="text-zinc-900 dark:text-zinc-200">I Gusti Agung Dwi Permana Merta Yoga, S.Kom., CIBIA.</strong>, terhadap dunia pemrograman sejak tahun <span class="font-mono font-semibold text-violet-600 dark:text-violet-400">2014–2015</span>. Ketertarikan tersebut diasah lebih serius ketika menempuh pendidikan di <strong class="text-zinc-900 dark:text-zinc-200">SMK jurusan Rekayasa Perangkat Lunak (RPL)</strong>.
+              </p>
+              <p>
+                Berbekal fondasi teknis dari bangku SMK dan pengalaman menangani berbagai proyek web secara <em class="text-zinc-800 dark:text-zinc-300">freelance</em>, beliau kemudian resmi mendirikan <strong class="text-zinc-900 dark:text-zinc-200">Atrem Project pada tahun 2018–2019</strong> sebagai wadah profesional untuk membantu digitalisasi operasional UMKM serta membuka ruang pembinaan bagi talenta muda RPL.
+              </p>
+            </div>
+
+            <!-- Filosofi Nama & Logo LEGO -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4">
+                <span class="font-mono text-[11px] font-bold uppercase text-violet-600 dark:text-violet-400">Filosofi Nama "ATREM"</span>
+                <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Kata <strong>"ATREM"</strong> merupakan pembacaan terbalik dari nama pendiri, yaitu <strong>"MERTA"</strong>. Melambangkan sudut pandang kreatif dalam memecahkan masalah bisnis melalui rekayasa teknologi.
+                </p>
+              </div>
+              <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4">
+                <span class="font-mono text-[11px] font-bold uppercase text-orange-500">Makna Logo LEGO</span>
+                <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Terinspirasi dari balok susun <strong>LEGO</strong>: komponen sistem yang presisi, modular, saling terhubung kokoh, dan fleksibel dirakit menjadi solusi perangkat lunak berskala kecil maupun besar.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visi & Misi -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-zinc-950 text-white p-6 border border-zinc-800">
+              <span class="inline-block rounded-md bg-violet-600 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider">Visi Perusahaan</span>
+              <p class="mt-3 font-display text-base font-semibold leading-relaxed text-zinc-100">
+                "Menjadi mitra teknologi terpercaya dalam akselerasi digitalisasi UMKM dan bisnis melalui rekayasa perangkat lunak yang modular, adaptif, dan berkualitas tinggi."
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-6">
+              <span class="inline-block rounded-md bg-orange-500/15 border border-orange-500/30 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-orange-500">Misi Utama</span>
+              <ul class="mt-3 space-y-2.5 text-xs text-zinc-600 dark:text-zinc-400">
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                  <span>Menghadirkan sistem informasi berbasis web yang tepat guna bagi pelaku UMKM dan instansi.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-violet-600 shrink-0"></span>
+                  <span>Menerapkan standar arsitektur kode bersih (clean architecture) dan pemeliharaan sistem berkelanjutan.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1 h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0"></span>
+                  <span>Membina siswa PKL agar siap menghadapi alur kerja nyata industri perangkat lunak.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: PROJEK-PROJEK & BAHAN TECH-STACK PENGERJAAN WEB -->
+      <div class="space-y-8">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-500">02 // Alur Produksi Web</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+            3 Pilar Bahan & Tahapan Pengerjaan Web di Industri
+          </h2>
+        </div>
+
+        <!-- 3 Pilar Tahapan Pengerjaan Web -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Pilar 1: UI/UX -->
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden flex flex-col">
+            <div class="relative h-48 w-full bg-zinc-100 dark:bg-zinc-950">
+              <img src="images/halaman-profil-industri/projek-uiux-figma.jpg" alt="UI/UX Figma & Diagram Sistem" class="h-full w-full object-cover" onerror="handleImageFallback(this, '01. UI/UX & PERANCANGAN', 'images/halaman-profil-industri/projek-uiux-figma.jpg', 'Figma · ERD · DFD · UML Diagram')" />
+              <span class="absolute top-3 left-3 rounded-lg bg-violet-600 px-2.5 py-1 font-mono text-[10px] font-bold text-white">PILAR 01 · UI/UX</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white">UI/UX & Perancangan Sistem</h3>
+                <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Perancangan antarmuka menggunakan <strong>Figma beserta plugin pendukung</strong> (studi kasus desain UI Studio Foto & Wisata Air Terjun) serta pemodelan alur data menggunakan <strong>Diagram ERD, DFD, dan UML</strong> sebelum tahap pengkodean.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">Figma</span>
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">ERD / DFD</span>
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">UML</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pilar 2: Front-End -->
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden flex flex-col">
+            <div class="relative h-48 w-full bg-zinc-100 dark:bg-zinc-950">
+              <img src="images/halaman-profil-industri/projek-frontend-slicing.jpg" alt="Front-End Slicing & Interaktivitas" class="h-full w-full object-cover" onerror="handleImageFallback(this, '02. FRONT-END SLICING', 'images/halaman-profil-industri/projek-frontend-slicing.jpg', 'Tailwind CSS · Bootstrap · ApexCharts')" />
+              <span class="absolute top-3 left-3 rounded-lg bg-orange-500 px-2.5 py-1 font-mono text-[10px] font-bold text-white">PILAR 02 · FRONT-END</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white">Front-End & Slicing Antarmuka</h3>
+                <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Proses <em>slicing</em> desain menjadi halaman & komponen responsif menggunakan library/framework CSS seperti <strong>Tailwind CSS / Bootstrap</strong>, dilengkapi <strong>JavaScript & ApexCharts</strong> untuk interaktivitas halaman dan grafik statistik.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">Tailwind CSS</span>
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">Bootstrap</span>
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">ApexCharts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pilar 3: Back-End -->
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden flex flex-col">
+            <div class="relative h-48 w-full bg-zinc-100 dark:bg-zinc-950">
+              <img src="images/halaman-profil-industri/projek-backend-laravel.jpg" alt="Back-End Laravel & Database" class="h-full w-full object-cover" onerror="handleImageFallback(this, '03. BACK-END LARAVEL', 'images/halaman-profil-industri/projek-backend-laravel.jpg', 'PHP · Laravel · Eloquent · MySQL/SQLite')" />
+              <span class="absolute top-3 left-3 rounded-lg bg-violet-600 px-2.5 py-1 font-mono text-[10px] font-bold text-white">PILAR 03 · BACK-END</span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white">Back-End Service & Database</h3>
+                <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                  Pengelolaan logika bisnis, autentikasi, database, dan penyajian data dinamis menggunakan bahasa pemrograman <strong>PHP dengan framework Laravel</strong> serta <strong>Model + Relationship database</strong> seperti <strong>MySQL, SQLite</strong>, dan lainnya.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap gap-1.5">
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">Laravel / PHP</span>
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">MySQL / SQLite</span>
+                <span class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 font-mono text-[10px]">Eloquent ORM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Projek yang Dikerjakan Sesuai Laporan -->
+        <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8">
+          <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-950 dark:text-white mb-5">
+            Daftar Portofolio Projek yang Dikerjakan Selama PKL
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400 mt-0.5">01.</span>
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Sistem Booking Villa</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Manajemen reservasi properti, cek ketersediaan tanggal, dan kalkulasi tarif menginap.</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-orange-500 mt-0.5">02.</span>
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Sistem Pembelian Tiket Bioskop Online (Megaticks)</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">CRUD film, studio, jadwal tayang, transaksi pembeli, serta dashboard administrator.</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400 mt-0.5">03.</span>
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Sistem Rental Kamera Multi-Role (VividGear Studio)</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Alur penyewaan alat fotografi dengan 3 level hak akses: Penyewa, Admin, dan Owner.</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-orange-500 mt-0.5">04.</span>
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Sistem Informasi Laundry</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Pencatatan order kiloan/satuan, pelacakan status cucian, dan rekap nota transaksi.</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400 mt-0.5">05.</span>
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Sistem Learning Management System (LMS)</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Distribusi modul materi belajar, pengumpulan tugas, dan monitoring progres peserta.</p>
+              </div>
+            </div>
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex items-start gap-3">
+              <span class="font-mono text-xs font-bold text-orange-500 mt-0.5">06.</span>
+              <div>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Projek Tim CMS Multipage</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Pengembangan kolaboratif sistem manajemen konten dinamis lintas halaman website.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: STRUKTUR & SKEMA KERJA INDUSTRI -->
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-8">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">03 // Organisasi & Timeline</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+            Struktur Organisasi & Skema Kerja Industri
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Bagan Hierarki Interaktif + Slot Gambar -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Visual Bagan Hierarki -->
+            <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-6">
+              <div class="flex flex-col items-center">
+                <!-- Team Lead -->
+                <div class="w-full max-w-md rounded-2xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 p-4 text-center shadow-md">
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-orange-400 dark:text-orange-600 font-bold">Founder & Team Lead</span>
+                  <p class="font-display text-sm sm:text-base font-extrabold mt-0.5">
+                    I Gusti Agung Dwi Permana Merta Yoga, S.Kom., CIBIA.
+                  </p>
+                </div>
+
+                <!-- Garis Penghubung -->
+                <div class="h-6 w-0.5 bg-violet-500"></div>
+                <div class="w-4/5 h-0.5 bg-violet-500/50"></div>
+
+                <!-- Batch 1 - Batch 6 -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full mt-4">
+                  <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-center">
+                    <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400">Batch 1</span>
+                    <p class="text-[11px] text-zinc-500 mt-0.5">Divisi Web & Core</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-center">
+                    <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400">Batch 2</span>
+                    <p class="text-[11px] text-zinc-500 mt-0.5">Divisi UI/UX & FE</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-center">
+                    <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400">Batch 3</span>
+                    <p class="text-[11px] text-zinc-500 mt-0.5">Divisi Back-End</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-center">
+                    <span class="font-mono text-xs font-bold text-orange-500">Batch 4</span>
+                    <p class="text-[11px] text-zinc-500 mt-0.5">Divisi Sistem Info</p>
+                  </div>
+                  <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 text-center">
+                    <span class="font-mono text-xs font-bold text-orange-500">Batch 5</span>
+                    <p class="text-[11px] text-zinc-500 mt-0.5">Divisi Aplikasi Web</p>
+                  </div>
+                  <div class="rounded-xl border-2 border-violet-600 bg-violet-600/5 p-3 text-center">
+                    <span class="font-mono text-xs font-bold text-violet-600 dark:text-violet-400">Batch 6</span>
+                    <p class="text-[11px] font-semibold text-zinc-800 dark:text-zinc-200 mt-0.5">Angkatan PKL 2026</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slot Gambar Bagan Struktur -->
+            <div class="relative h-48 overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
+              <img src="images/halaman-profil-industri/struktur-organisasi.jpg" alt="Bagan Struktur Organisasi Atrem Project" class="h-full w-full object-cover" onerror="handleImageFallback(this, 'BAGAN STRUKTUR ORGANISASI', 'images/halaman-profil-industri/struktur-organisasi.jpg', 'Team Lead membawahi Koordinasi Batch 1 – Batch 6')" />
+            </div>
+          </div>
+
+          <!-- Timeline Pelaksanaan Juli - Desember 2026 -->
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white">Timeline Pelaksanaan (Juli – Desember)</h3>
+            <div class="relative border-l-2 border-zinc-200 dark:border-zinc-800 ml-3 space-y-5 pl-6 py-1">
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full bg-violet-600 ring-4 ring-white dark:ring-zinc-900"></span>
+                <span class="font-mono text-[11px] font-bold text-violet-600 dark:text-violet-400">Juli – Agustus 2026</span>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Orientasi, Setup Environment & Dasar Web</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Pengenalan alur kerja studio, instalasi Laragon, Composer, VS Code, serta dasar slicing HTML/CSS.</p>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full bg-orange-500 ring-4 ring-white dark:ring-zinc-900"></span>
+                <span class="font-mono text-[11px] font-bold text-orange-500">September – Oktober 2026</span>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Pengembangan Back-End Laravel & Database</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Implementasi MVC, migrasi tabel MySQL, operasi CRUD, dan pembangunan sistem Tiket Bioskop & Booking Villa.</p>
+              </div>
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 h-3.5 w-3.5 rounded-full bg-violet-600 ring-4 ring-white dark:ring-zinc-900"></span>
+                <span class="font-mono text-[11px] font-bold text-violet-600 dark:text-violet-400">November – 11 Desember 2026</span>
+                <h4 class="font-display text-sm font-bold text-zinc-900 dark:text-white">Projek Multi-Role, Refactoring & Laporan Akhir</h4>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Pengembangan Rental Kamera VividGear Studio, kolaborasi CMS Multipage, optimasi kode, dan penyusunan laporan PKL.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 3: TOOLS & HASIL PKL                                          -->
+    <!-- ===================================================================== -->
+    <section id="page-backend" class="page-view hidden space-y-16">
+
+      <!-- SECTION 1: PENGENALAN TOOLS BACK-END & WORKFLOW -->
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 p-6 sm:p-10 space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-6">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">Halaman 03 // Tools & Hasil PKL</span>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+              Tools Pengembangan, Back-End & Hasil PKL
+            </h1>
+          </div>
+          <span class="rounded-xl bg-orange-500/10 border border-orange-500/25 px-3.5 py-2 font-mono text-xs font-bold text-orange-500">
+            PHP · LARAVEL · MYSQL · CRUD
+          </span>
+        </div>
+
+        <!-- Ringkasan Ekosistem Tools Back-End -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-5">
+            <span class="font-mono text-[10px] font-bold uppercase text-violet-600 dark:text-violet-400">01 · Editor</span>
+            <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-1">Visual Studio Code</h2>
+            <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Penulisan kode Controller, Model, View Blade, serta menjalankan perintah Artisan langsung dari terminal terintegrasi.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-5">
+            <span class="font-mono text-[10px] font-bold uppercase text-orange-500">02 · Local Server</span>
+            <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-1">Laragon & Composer</h2>
+            <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Menyediakan lingkungan PHP, Apache/Nginx, MySQL, serta manajemen dependensi package Laravel melalui Composer.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-5">
+            <span class="font-mono text-[10px] font-bold uppercase text-violet-600 dark:text-violet-400">03 · Framework</span>
+            <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-1">Laravel MVC & ORM</h2>
+            <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Mengelola routing, middleware autentikasi/role, validasi input, serta relasi tabel menggunakan Eloquent.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-5">
+            <span class="font-mono text-[10px] font-bold uppercase text-orange-500">04 · Database & UI</span>
+            <h2 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-1">MySQL, ERD & ApexCharts</h2>
+            <p class="mt-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Perancangan relasi database terstruktur, grafik laporan statistik, serta perapian kode (code refactoring).
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive MVC Architecture Flow Diagram -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display text-lg sm:text-xl font-bold text-zinc-950 dark:text-white">
+              Alur Kerja Arsitektur MVC Laravel (Klik Node untuk Detail)
+            </h2>
+            <span class="font-mono text-xs text-zinc-500">Request → Route → Controller → Model/DB → Blade View</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <button onclick="selectMvcStep(0)" class="mvc-node text-left rounded-2xl border-2 border-violet-600 bg-zinc-50 dark:bg-zinc-950 p-4 transition-all">
+              <span class="font-mono text-[10px] font-bold text-violet-600 dark:text-violet-400">STEP 01</span>
+              <h3 class="font-display text-sm font-bold text-zinc-950 dark:text-white mt-0.5">Browser Client</h3>
+              <p class="text-[11px] text-zinc-500 mt-1">HTTP Request & CSRF</p>
+            </button>
+            <button onclick="selectMvcStep(1)" class="mvc-node text-left rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 hover:border-violet-500 transition-all">
+              <span class="font-mono text-[10px] font-bold text-orange-500">STEP 02</span>
+              <h3 class="font-display text-sm font-bold text-zinc-950 dark:text-white mt-0.5">Routing & Auth</h3>
+              <p class="text-[11px] text-zinc-500 mt-1">routes/web.php</p>
+            </button>
+            <button onclick="selectMvcStep(2)" class="mvc-node text-left rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 hover:border-violet-500 transition-all">
+              <span class="font-mono text-[10px] font-bold text-violet-600 dark:text-violet-400">STEP 03</span>
+              <h3 class="font-display text-sm font-bold text-zinc-950 dark:text-white mt-0.5">Controller</h3>
+              <p class="text-[11px] text-zinc-500 mt-1">Validasi & Logika</p>
+            </button>
+            <button onclick="selectMvcStep(3)" class="mvc-node text-left rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 hover:border-orange-500 transition-all">
+              <span class="font-mono text-[10px] font-bold text-orange-500">STEP 04</span>
+              <h3 class="font-display text-sm font-bold text-zinc-950 dark:text-white mt-0.5">Model & Eloquent</h3>
+              <p class="text-[11px] text-zinc-500 mt-1">Relasi & Query DB</p>
+            </button>
+            <button onclick="selectMvcStep(4)" class="mvc-node text-left rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 hover:border-violet-500 transition-all">
+              <span class="font-mono text-[10px] font-bold text-violet-600 dark:text-violet-400">STEP 05</span>
+              <h3 class="font-display text-sm font-bold text-zinc-950 dark:text-white mt-0.5">Blade View</h3>
+              <p class="text-[11px] text-zinc-500 mt-1">Render HTML UI</p>
+            </button>
+          </div>
+
+          <!-- Panel Penjelasan Node Aktif -->
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span id="mvc-detail-title" class="font-display text-base font-bold text-orange-400">01. Browser / Client Request</span>
+                <code id="mvc-detail-file" class="rounded bg-zinc-800 px-2 py-0.5 font-mono text-[11px] text-violet-300">public/index.php</code>
+              </div>
+              <p id="mvc-detail-desc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                Pengguna mengakses endpoint aplikasi melalui host pengembangan lokal (misal http://127.0.0.1:8000/pembeli atau virtual host Laragon .test) dengan membawa metode HTTP dan token keamanan CSRF.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: GALERI ALAT-ALAT YANG DIGUNAKAN SELAMA PKL (GRID RAPI + LIGHTBOX SHOW) -->
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-500">02 // Tech Stack & Environment</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+              Alat-Alat yang Digunakan Selama PKL
+            </h2>
+            <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+              Tampilan terstruktur perangkat pengembangan utama. Klik pada kartu atau tombol <strong class="text-zinc-800 dark:text-zinc-200">Lihat Gambar</strong> untuk memperbesar tampilan di dalamnya.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-3.5 py-2 font-mono text-xs text-zinc-600 dark:text-zinc-400">
+            <i data-lucide="layers" class="h-4 w-4 text-violet-600 dark:text-violet-400"></i>
+            <span>6 Tools Terverifikasi</span>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Alat-Alat PKL -->
+        <div id="tools-showcase-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Diisi otomatis via JS agar gambar show rapi & bisa dibuka di Lightbox -->
+        </div>
+      </div>
+
+      <!-- SECTION 3: CODE SHOWCASE & LIVE CRUD SIMULATOR -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Kolom Kiri: Cuplikan Kode Laravel (7 Kolom) -->
+        <div class="lg:col-span-7 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 text-white overflow-hidden flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 px-5 py-3.5 bg-zinc-900/70">
+            <div class="flex items-center gap-1.5">
+              <button onclick="switchCodeTab('routes')" id="tab-routes" class="code-tab-btn rounded-lg bg-violet-600 px-3 py-1.5 font-mono text-xs font-semibold text-white">routes/web.php</button>
+              <button onclick="switchCodeTab('controller')" id="tab-controller" class="code-tab-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-zinc-400 hover:text-white">Controller.php</button>
+              <button onclick="switchCodeTab('blade')" id="tab-blade" class="code-tab-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-zinc-400 hover:text-white">index.blade.php</button>
+            </div>
+            <button onclick="copyActiveCode()" class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 font-mono text-xs text-zinc-200 transition-colors">
+              <i data-lucide="copy" class="h-3.5 w-3.5 text-orange-400"></i>
+              <span>Salin Kode</span>
+            </button>
+          </div>
+          <pre class="p-5 font-mono text-xs text-zinc-200 overflow-x-auto leading-relaxed flex-1"><code id="code-viewer"></code></pre>
+        </div>
+
+        <!-- Kolom Kanan: Live CRUD Simulator (5 Kolom) -->
+        <div class="lg:col-span-5 rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-widest text-orange-500">Interactive Sandbox</span>
+              <span class="rounded-md bg-violet-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-violet-600 dark:text-violet-400">CRUD Demo</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white mt-1">Simulasi CRUD Data Transaksi</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Uji coba alur tambah, ubah, dan hapus data secara langsung di memori browser.</p>
+
+            <!-- Form CRUD -->
+            <form id="crud-form" onsubmit="handleCrudSubmit(event)" class="mt-4 space-y-3">
+              <input type="hidden" id="crud-edit-id" value="" />
+              <div>
+                <label class="block font-mono text-[11px] text-zinc-600 dark:text-zinc-400 mb-1">Nama Pembeli / Penyewa</label>
+                <input id="crud-nama" type="text" required placeholder="Contoh: Komang Ayu" class="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 px-3 py-2 text-xs text-zinc-900 dark:text-white focus:border-violet-500 focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block font-mono text-[11px] text-zinc-600 dark:text-zinc-400 mb-1">Unit / Studio</label>
+                  <input id="crud-item" type="text" required placeholder="Studio 2 / Canon EOS" class="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 px-3 py-2 text-xs text-zinc-900 dark:text-white focus:border-violet-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block font-mono text-[11px] text-zinc-600 dark:text-zinc-400 mb-1">Status</label>
+                  <select id="crud-status" class="w-full rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 px-3 py-2 text-xs text-zinc-900 dark:text-white focus:border-violet-500 focus:outline-none">
+                    <option value="Lunas">Lunas</option>
+                    <option value="Booking">Booking</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 pt-1">
+                <button type="submit" id="crud-submit-btn" class="flex-1 rounded-xl bg-violet-600 hover:bg-violet-700 py-2.5 font-mono text-xs font-semibold text-white transition-colors">
+                  + Simpan Data (store)
+                </button>
+                <button type="button" id="crud-cancel-btn" onclick="resetCrudForm()" class="hidden rounded-xl border border-zinc-300 dark:border-zinc-700 px-3 py-2.5 font-mono text-xs text-zinc-600 dark:text-zinc-300">
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tabel Hasil CRUD -->
+          <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-zinc-100 dark:bg-zinc-800/80 font-mono text-[10px] uppercase text-zinc-600 dark:text-zinc-300">
+                <tr>
+                  <th class="px-3 py-2">Nama</th>
+                  <th class="px-3 py-2">Item</th>
+                  <th class="px-3 py-2 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="crud-table-body" class="divide-y divide-zinc-200 dark:divide-zinc-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: GALERI HASIL PROJEK BAB 3 — HORIZONTAL EVIDENCE SLIDER -->
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">04 // Dokumentasi Bab 3</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+              Galeri Bukti Hasil Projek PKL
+            </h2>
+          </div>
+
+          <!-- Filter Kategori -->
+          <div class="flex flex-wrap items-center gap-1.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 p-1 border border-zinc-200 dark:border-zinc-800">
+            <button onclick="filterEvidence('all')" id="filter-all" class="ev-filter-btn rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 px-3 py-1.5 font-mono text-xs font-semibold transition-all">Semua (7)</button>
+            <button onclick="filterEvidence('bioskop')" id="filter-bioskop" class="ev-filter-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-all">Sistem Bioskop</button>
+            <button onclick="filterEvidence('kamera')" id="filter-kamera" class="ev-filter-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-all">Rental Kamera</button>
+          </div>
+        </div>
+
+        <!-- Main Horizontal Slide Stage -->
+        <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Area Gambar Utama -->
+            <div class="lg:col-span-8 relative h-64 sm:h-96 bg-zinc-900 overflow-hidden group">
+              <img id="ev-main-img" src="" alt="Bukti Hasil Projek" class="h-full w-full object-cover transition-all duration-300" />
+              <div id="ev-main-fallback" class="hidden h-full w-full"></div>
+
+              <!-- Tombol Prev / Next di Stage -->
+              <button onclick="moveEvidenceSlide(-1)" aria-label="Bukti Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-950/75 text-white hover:bg-violet-600 backdrop-blur transition-colors">
+                <i data-lucide="chevron-left" class="h-5 w-5"></i>
+              </button>
+              <button onclick="moveEvidenceSlide(1)" aria-label="Bukti Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-950/75 text-white hover:bg-violet-600 backdrop-blur transition-colors">
+                <i data-lucide="chevron-right" class="h-5 w-5"></i>
+              </button>
+
+              <!-- Tombol Lightbox Zoom -->
+              <button onclick="openLightbox()" class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-xl bg-zinc-950/80 hover:bg-orange-500 text-white px-3 py-1.5 font-mono text-xs backdrop-blur transition-colors">
+                <i data-lucide="zoom-in" class="h-3.5 w-3.5"></i>
+                <span>Perbesar</span>
+              </button>
+            </div>
+
+            <!-- Panel Keterangan Teknis -->
+            <div class="lg:col-span-4 p-6 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-zinc-200 dark:border-zinc-800">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span id="ev-badge" class="rounded-md bg-violet-600/10 border border-violet-500/30 px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-violet-600 dark:text-violet-400">Sistem Bioskop</span>
+                  <span id="ev-counter" class="font-mono text-xs text-zinc-500">01 / 07</span>
+                </div>
+                <h3 id="ev-title" class="font-display text-lg sm:text-xl font-bold text-zinc-950 dark:text-white"></h3>
+                <p id="ev-desc" class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed"></p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
+                <div class="flex items-center justify-between font-mono text-[11px]">
+                  <span class="text-zinc-400">Path Aset:</span>
+                  <span id="ev-path" class="text-orange-500 font-semibold"></span>
+                </div>
+                <div class="flex items-center justify-between font-mono text-[11px]">
+                  <span class="text-zinc-400">Komponen:</span>
+                  <span id="ev-tech" class="text-zinc-700 dark:text-zinc-300"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div id="ev-thumbnails" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+
+      <!-- SECTION 5: VERTICAL SLIDER PERINTAH ARTISAN & SETUP LARAVEL -->
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-orange-500">05 // Artisan CLI Reference</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+              Perintah Setup & Workflow Laravel (Vertical Slider)
+            </h2>
+          </div>
+          <span class="font-mono text-xs text-zinc-500">Scroll vertikal pada kotak perintah atau klik Salin</span>
+        </div>
+
+        <div class="vertical-slider-track max-h-72 overflow-y-auto space-y-3 pr-1">
+          <div class="vertical-slide-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-violet-600 dark:text-violet-400">01 · INSTALASI PROJECT LARAVEL</span>
+              <code class="block font-mono text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white mt-1">composer create-project laravel/laravel sistem-pkl</code>
+            </div>
+            <button onclick="copyCmd('composer create-project laravel/laravel sistem-pkl')" class="shrink-0 rounded-xl bg-zinc-900 dark:bg-zinc-800 hover:bg-violet-600 text-white px-3.5 py-2 font-mono text-xs transition-colors">Salin</button>
+          </div>
+
+          <div class="vertical-slide-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-orange-500">02 · GENERATE MODEL, MIGRATION & RESOURCE CONTROLLER</span>
+              <code class="block font-mono text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white mt-1">php artisan make:model Pembeli -mcr</code>
+            </div>
+            <button onclick="copyCmd('php artisan make:model Pembeli -mcr')" class="shrink-0 rounded-xl bg-zinc-900 dark:bg-zinc-800 hover:bg-violet-600 text-white px-3.5 py-2 font-mono text-xs transition-colors">Salin</button>
+          </div>
+
+          <div class="vertical-slide-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-violet-600 dark:text-violet-400">03 · MIGRASI SKEMA TABEL DATABASE</span>
+              <code class="block font-mono text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white mt-1">php artisan migrate --seed</code>
+            </div>
+            <button onclick="copyCmd('php artisan migrate --seed')" class="shrink-0 rounded-xl bg-zinc-900 dark:bg-zinc-800 hover:bg-violet-600 text-white px-3.5 py-2 font-mono text-xs transition-colors">Salin</button>
+          </div>
+
+          <div class="vertical-slide-item rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] font-bold text-orange-500">04 · JALANKAN SERVER LOKAL PENGEMBANGAN</span>
+              <code class="block font-mono text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white mt-1">php artisan serve</code>
+            </div>
+            <button onclick="copyCmd('php artisan serve')" class="shrink-0 rounded-xl bg-zinc-900 dark:bg-zinc-800 hover:bg-violet-600 text-white px-3.5 py-2 font-mono text-xs transition-colors">Salin</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 6: REFLEKSI, TANTANGAN & SOLUSI PKL -->
+      <div class="rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-violet-600 dark:text-violet-400">06 // Evaluasi & Pembelajaran</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-white mt-1">
+            Tantangan Teknis & Solusi Selama PKL
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-5">
+            <span class="inline-block rounded-md bg-orange-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-orange-500">TANTANGAN 01</span>
+            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-2">Relasi Tabel & Hak Akses Multi-Role</h3>
+            <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <strong class="text-zinc-800 dark:text-zinc-200">Solusi:</strong> Merancang skema ERD terlebih dahulu sebelum migrasi, memanfaatkan relasi Eloquent, serta memisahkan middleware/otorisasi antara Penyewa, Admin, dan Owner.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-5">
+            <span class="inline-block rounded-md bg-violet-600/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-violet-600 dark:text-violet-400">TANTANGAN 02</span>
+            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-2">Sinkronisasi Slicing UI & Logika Back-End</h3>
+            <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <strong class="text-zinc-800 dark:text-zinc-200">Solusi:</strong> Membagi komponen Blade secara modular dan menyelaraskan nama variabel form dengan validasi request pada Controller.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 p-5">
+            <span class="inline-block rounded-md bg-orange-500/15 px-2.5 py-0.5 font-mono text-[10px] font-bold text-orange-500">TANTANGAN 03</span>
+            <h3 class="font-display text-base font-bold text-zinc-950 dark:text-white mt-2">Keterbacaan & Pemeliharaan Kode</h3>
+            <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <strong class="text-zinc-800 dark:text-zinc-200">Solusi:</strong> Menerapkan <em>code refactoring</em> secara berkala, mengelompokkan route, serta merapikan penamaan method dan view agar mudah dikembangkan tim.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-16 border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+      <div class="flex items-center gap-2.5">
+        <span class="h-2 w-2 rounded-full bg-violet-600"></span>
+        <span class="font-display font-bold text-zinc-900 dark:text-white">King Augustjevyn</span>
+        <span>·</span>
+        <span class="font-mono">XI RPL 2 (NIS: 7468 / Absen: 23)</span>
+      </div>
+      <div class="font-mono text-[11px] text-center sm:text-right">
+        Laporan Akhir PKL RPL · <span class="text-orange-500 font-semibold">Atrem Project</span> (24 Juli – 11 Desember 2026)
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DETAIL PROJEK & LIGHTBOX GAMBAR                                 -->
+  <!-- ===================================================================== -->
+  <div id="universal-modal" onclick="closeUniversalModal(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/80 backdrop-blur-sm p-4">
+    <div onclick="event.stopPropagation()" class="w-full max-w-2xl rounded-3xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 px-6 py-4">
+        <span id="modal-tag" class="font-mono text-xs font-bold uppercase text-violet-600 dark:text-violet-400">Detail Dokumentasi</span>
+        <button onclick="hideModal()" aria-label="Tutup Modal" class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-orange-500 hover:text-white transition-colors">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 max-h-[80vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. INISIALISASI TEMA (DEFAULT: LIGHT MODE, TOGGLE KE DARK MODE)
+    function initTheme() {
+      const savedTheme = localStorage.getItem('pkl_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+    initTheme();
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('pkl_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    }
+
+    // 2. TOAST NOTIFICATION
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // 3. CLIPBOARD HELPER (MENGGUNAKAN execCommand SESUAI STANDAR IFRAME)
+    function copyCmd(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Berhasil disalin ke clipboard!');
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 4. NAVIGASI HALAMAN (SPA TABS)
+    function switchPage(pageKey) {
+      const pages = ['main', 'industri', 'backend'];
+      pages.forEach((key) => {
+        const section = document.getElementById('page-' + key);
+        const btn = document.getElementById('nav-' + key);
+        if (!section || !btn) return;
+        if (key === pageKey) {
+          section.classList.remove('hidden');
+          section.style.display = '';
+          section.querySelectorAll('div, section').forEach((el) => {
+            if (el.classList.contains('reveal-card')) {
+              el.classList.add('is-visible');
+            }
+          });
+          btn.classList.add('bg-white', 'dark:bg-zinc-800', 'text-zinc-950', 'dark:text-white', 'shadow-sm');
+          btn.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+        } else {
+          section.classList.add('hidden');
+          section.style.display = 'none';
+          btn.classList.remove('bg-white', 'dark:bg-zinc-800', 'text-zinc-950', 'dark:text-white', 'shadow-sm');
+          btn.classList.add('text-zinc-600', 'dark:text-zinc-400');
+        }
+      });
+
+      if (pageKey === 'backend') {
+        try {
+          if (typeof initToolsGrid === 'function') initToolsGrid();
+          if (typeof renderEvidenceStage === 'function') renderEvidenceStage();
+          if (typeof renderCrudTable === 'function') renderCrudTable();
+          if (typeof switchCodeTab === 'function') switchCodeTab(activeCodeTab || 'routes');
+        } catch (e) {
+          console.error('Error render halaman 3:', e);
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // 5. AUTOMATIC IMAGE FALLBACK HANDLER
+    function createFallbackHTML(title, filePath, subtitle) {
+      return `
+        <div class="h-full w-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-900 border border-dashed border-zinc-700/80 select-none">
+          <div class="mb-3 inline-flex items-center gap-1.5 rounded-lg bg-violet-600/20 border border-violet-500/30 px-2.5 py-1 font-mono text-[10px] font-semibold text-violet-300">
+            <span>SLOT ASET SIAP PASANG</span>
+          </div>
+          <p class="font-display text-sm sm:text-base font-extrabold tracking-wide text-white">${title}</p>
+          <p class="mt-1 text-xs text-zinc-400 max-w-md">${subtitle}</p>
+          <code class="mt-3 rounded-md bg-zinc-800/90 px-2.5 py-1 font-mono text-[10px] text-orange-400">${filePath}</code>
+        </div>
+      `;
+    }
+
+    function handleImageFallback(imgEl, title, filePath, subtitle) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'h-full w-full';
+      wrapper.innerHTML = createFallbackHTML(title, filePath, subtitle);
+      imgEl.replaceWith(wrapper);
+    }
+
+    // Fallback SVG LEGO Modular untuk Logo Atrem Project
+    function renderLegoFallback(imgEl) {
+      const svgWrapper = document.createElement('div');
+      svgWrapper.className = 'flex flex-col items-center justify-center';
+      svgWrapper.innerHTML = `
+        <svg viewBox="0 0 140 120" class="h-28 w-32 drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Studs atas -->
+          <rect x="28" y="14" width="24" height="10" rx="3" fill="#8B5CF6"/>
+          <rect x="88" y="14" width="24" height="10" rx="3" fill="#F97316"/>
+          <!-- Balok atas -->
+          <rect x="18" y="22" width="104" height="36" rx="8" fill="#18181B" stroke="#7C3AED" stroke-width="2.5"/>
+          <!-- Studs tengah -->
+          <rect x="28" y="54" width="24" height="8" rx="2" fill="#F97316"/>
+          <rect x="88" y="54" width="24" height="8" rx="2" fill="#8B5CF6"/>
+          <!-- Balok bawah -->
+          <rect x="18" y="60" width="104" height="40" rx="8" fill="#27272A" stroke="#F97316" stroke-width="2.5"/>
+          <text x="70" y="45" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" letter-spacing="1.5">ATREM</text>
+          <text x="70" y="84" text-anchor="middle" fill="#F97316" font-family="JetBrains Mono, monospace" font-weight="700" font-size="11" letter-spacing="2">PROJECT</text>
+        </svg>
+      `;
+      imgEl.replaceWith(svgWrapper);
+    }
+
+    // 6. MAINPAGE: INTERACTIVE AUTO-SLIDER DOKUMENTASI BRANDING
+    let brandingIndex = 0;
+    const totalBrandingSlides = 3;
+    let brandingAutoPlaying = true;
+    let brandingHovered = false;
+    let brandingProgressVal = 0;
+    const BRANDING_INTERVAL_MS = 4500;
+    const BRANDING_TICK_MS = 50;
+
+    function updateBrandingSlider() {
+      const track = document.getElementById('branding-track');
+      const counter = document.getElementById('branding-counter');
+      const dots = document.getElementById('branding-dots').children;
+      if (!track) return;
+
+      track.style.transform = `translateX(-${brandingIndex * 100}%)`;
+      counter.textContent = `0${brandingIndex + 1} / 0${totalBrandingSlides}`;
+
+      Array.from(dots).forEach((dot, idx) => {
+        if (idx === brandingIndex) {
+          dot.className = 'h-2.5 w-7 rounded-full bg-orange-500 transition-all';
+        } else {
+          dot.className = 'h-2.5 w-2.5 rounded-full bg-white/40 hover:bg-white transition-all';
+        }
+      });
+    }
+
+    function moveBrandingSlide(step) {
+      brandingIndex = (brandingIndex + step + totalBrandingSlides) % totalBrandingSlides;
+      brandingProgressVal = 0;
+      const progressBar = document.getElementById('branding-progress');
+      if (progressBar) progressBar.style.width = '0%';
+      updateBrandingSlider();
+    }
+
+    function manualBrandingSlide(step) {
+      moveBrandingSlide(step);
+    }
+
+    function goBrandingSlide(index) {
+      brandingIndex = index;
+      brandingProgressVal = 0;
+      const progressBar = document.getElementById('branding-progress');
+      if (progressBar) progressBar.style.width = '0%';
+      updateBrandingSlider();
+    }
+
+    function toggleBrandingAutoPlay() {
+      brandingAutoPlaying = !brandingAutoPlaying;
+      const badge = document.getElementById('branding-autoplay-badge');
+      const btn = document.getElementById('branding-play-btn');
+      if (brandingAutoPlaying) {
+        badge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span> AUTO-SLIDE';
+        badge.className = 'inline-flex items-center gap-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-600 dark:text-emerald-400';
+        btn.innerHTML = '<i data-lucide="pause" class="h-4 w-4"></i>';
+      } else {
+        badge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-zinc-400"></span> PAUSED';
+        badge.className = 'inline-flex items-center gap-1 rounded-full bg-zinc-500/10 border border-zinc-500/25 px-2 py-0.5 font-mono text-[10px] font-semibold text-zinc-500';
+        btn.innerHTML = '<i data-lucide="play" class="h-4 w-4"></i>';
+      }
+      lucide.createIcons();
+    }
+
+    function initBrandingAutoSlider() {
+      const wrapper = document.getElementById('branding-slider-wrapper');
+      if (!wrapper) return;
+
+      wrapper.addEventListener('mouseenter', () => { brandingHovered = true; });
+      wrapper.addEventListener('mouseleave', () => { brandingHovered = false; });
+
+      // Dukungan swipe sentuh pada perangkat mobile
+      let touchStartX = 0;
+      wrapper.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      wrapper.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) {
+          manualBrandingSlide(diff < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      setInterval(() => {
+        if (!brandingAutoPlaying || brandingHovered) return;
+        const mainPage = document.getElementById('page-main');
+        if (mainPage && mainPage.classList.contains('hidden')) return;
+
+        brandingProgressVal += (BRANDING_TICK_MS / BRANDING_INTERVAL_MS) * 100;
+        const progressBar = document.getElementById('branding-progress');
+        if (progressBar) progressBar.style.width = `${Math.min(brandingProgressVal, 100)}%`;
+
+        if (brandingProgressVal >= 100) {
+          moveBrandingSlide(1);
+        }
+      }, BRANDING_TICK_MS);
+    }
+
+    // 7. MAINPAGE: MODAL DETAIL PROJEK
+    const mainProjectsData = [
+      {
+        title: 'Sistem Pembelian Tiket Bioskop Online (Megaticks)',
+        file: 'images/halaman-utama/dok-bioskop.png',
+        stack: 'Laravel · PHP · MySQL · Blade · Bootstrap/Tailwind',
+        desc: 'Aplikasi manajemen pemesanan tiket bioskop berbasis web. Mencakup autentikasi administrator, pengelolaan data master film & studio, jadwal penayangan, serta fitur CRUD transaksi pembeli secara terstruktur.'
+      },
+      {
+        title: 'Sistem Rental Kamera Multi-Role (VividGear Studio)',
+        file: 'images/halaman-utama/dok-kamera.png',
+        stack: 'Laravel · Multi-Role Auth · Eloquent Relationship · ApexCharts',
+        desc: 'Platform penyewaan kamera dan perlengkapan fotografi dengan pemisahan 3 hak akses utama: Penyewa (katalog & pemesanan), Admin (verifikasi sewa & stok unit), serta Owner (pemantauan statistik pendapatan).'
+      },
+      {
+        title: 'Skema Entity-Relationship Diagram (ERD)',
+        file: 'images/halaman-utama/dok-skema-erd.png',
+        stack: 'Laravel · MySQL · Routing Multipage · Clean Architecture',
+        desc: 'Sistem reservasi unit villa dengan validasi tanggal check-in/check-out otomatis serta proyek kolaborasi tim CMS Multipage untuk pengelolaan konten halaman dinamis.'
+      }
+    ];
+
+    function openProjectModal(idx) {
+      const item = mainProjectsData[idx];
+      document.getElementById('modal-tag').textContent = 'Dokumentasi Projek PKL';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-4">
+          <div class="h-56 w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
+            <img src="${item.file}" alt="${item.title}" class="h-full w-full object-cover" onerror="handleImageFallback(this, '${item.title.toUpperCase()}', '${item.file}', '${item.stack}')" />
+          </div>
+          <div>
+            <span class="inline-block rounded-md bg-orange-500/10 px-2.5 py-1 font-mono text-xs font-semibold text-orange-500">${item.stack}</span>
+            <h3 class="font-display text-xl font-bold text-zinc-950 dark:text-white mt-2">${item.title}</h3>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `;
+      showModal();
+    }
+
+    // 8. HALAMAN 3: INTERACTIVE MVC DIAGRAM
+    const mvcSteps = [
+      {
+        title: '01. Browser / Client Request',
+        desc: 'Pengguna mengakses endpoint aplikasi melalui host pengembangan lokal (misal http://127.0.0.1:8000/pembeli atau virtual host Laragon .test) dengan membawa metode HTTP dan token keamanan CSRF.',
+        file: 'public/index.php'
+      },
+      {
+        title: '02. Routing & Middleware (routes/web.php)',
+        desc: 'Laravel mencocokkan URI dan metode HTTP (GET, POST, PUT, DELETE) dengan definisi rute di routes/web.php serta memeriksa middleware autentikasi maupun pembatasan role.',
+        file: 'routes/web.php'
+      },
+      {
+        title: '03. Controller & Validasi Request',
+        desc: 'Controller menerima request, memvalidasi input pengguna melalui $request->validate(), mengeksekusi logika bisnis, dan berinteraksi dengan Model.',
+        file: 'app/Http/Controllers/'
+      },
+      {
+        title: '04. Model & Eloquent Database Relationship',
+        desc: 'Model memetakan tabel MySQL/SQLite menggunakan Eloquent ORM (hasMany, belongsTo) untuk menjalankan operasi Create, Read, Update, dan Delete secara aman.',
+        file: 'app/Models/'
+      },
+      {
+        title: '05. Blade View Rendering',
+        desc: 'Controller mengirimkan data hasil olahan ke template Blade (.blade.php) untuk dirender menjadi antarmuka HTML responsif yang dikembalikan ke browser pengguna.',
+        file: 'resources/views/'
+      }
+    ];
+
+    function selectMvcStep(index) {
+      const nodes = document.querySelectorAll('.mvc-node');
+      nodes.forEach((node, i) => {
+        if (i === index) {
+          node.classList.remove('border', 'border-zinc-200', 'dark:border-zinc-800');
+          node.classList.add('border-2', 'border-violet-600');
+        } else {
+          node.classList.remove('border-2', 'border-violet-600');
+          node.classList.add('border', 'border-zinc-200', 'dark:border-zinc-800');
+        }
+      });
+
+      const step = mvcSteps[index];
+      document.getElementById('mvc-detail-title').textContent = step.title;
+      document.getElementById('mvc-detail-desc').textContent = step.desc;
+      document.getElementById('mvc-detail-file').textContent = step.file;
+    }
+
+    // 9. HALAMAN 3: CODE TABS & LIVE CRUD SIMULATOR
+    const laravelCodeSnippets = {
+      routes: `<?php
+
+use Illuminate\\Support\\Facades\\Route;
+use App\\Http\\Controllers\\PembeliController;
+
+// Rute Halaman Utama & Autentikasi
+Route::get('/', function () {
+    return view('welcome');
+});
+
+// Resource Routing CRUD Data Pembeli Tiket
+Route::middleware(['auth'])->group(function () {
+    Route::resource('pembeli', PembeliController::class);
+});`,
+      controller: `<?php
+
+namespace App\\Http\\Controllers;
+
+use App\\Models\\Pembeli;
+use Illuminate\\Http\\Request;
+
+class PembeliController extends Controller
+{
+    // Menampilkan seluruh data pembeli (READ)
+    public function index()
+    {
+        $pembelis = Pembeli::latest()->get();
+        return view('pembeli.index', compact('pembelis'));
+    }
+
+    // Menyimpan transaksi baru ke database (CREATE)
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'nama'   => 'required|string|max:100',
+            'item'   => 'required|string|max:100',
+            'status' => 'required|in:Lunas,Booking',
+        ]);
+
+        Pembeli::create($validated);
+        return redirect()->route('pembeli.index')
+                         ->with('success', 'Data berhasil ditambahkan!');
+    }
+}`,
+      blade: `@extends('layouts.app')
+
+@section('content')
+<div class="container py-4">
+    <h2 class="fw-bold mb-3">Daftar Transaksi Pembeli</h2>
+
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Pembeli</th>
+                <th>Item / Studio</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($pembelis as $row)
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $row->nama }}</td>
+                <td>{{ $row->item }}</td>
+                <td><span class="badge bg-primary">{{ $row->status }}</span></td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
+@endsection`
+    };
+
+    let activeCodeTab = 'routes';
+
+    function switchCodeTab(tab) {
+      activeCodeTab = tab;
+      ['routes', 'controller', 'blade'].forEach((key) => {
+        const btn = document.getElementById('tab-' + key);
+        if (key === tab) {
+          btn.className = 'code-tab-btn rounded-lg bg-violet-600 px-3 py-1.5 font-mono text-xs font-semibold text-white';
+        } else {
+          btn.className = 'code-tab-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-zinc-400 hover:text-white';
+        }
+      });
+      document.getElementById('code-viewer').textContent = laravelCodeSnippets[tab];
+    }
+
+    function copyActiveCode() {
+      copyCmd(laravelCodeSnippets[activeCodeTab]);
+    }
+
+    // Live CRUD Simulator State
+    let crudRecords = [
+      { id: 1, nama: 'Putu Pratama', item: 'Bioskop Studio 1', status: 'Lunas' },
+      { id: 2, nama: 'Kadek Sari', item: 'Sony A7 III Kit', status: 'Booking' }
+    ];
+
+    function renderCrudTable() {
+      const tbody = document.getElementById('crud-table-body');
+      if (crudRecords.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" class="px-3 py-4 text-center text-zinc-400 font-mono text-[11px]">Belum ada data di tabel.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = crudRecords.map((row) => `
+        <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
+          <td class="px-3 py-2 font-medium text-zinc-900 dark:text-zinc-100">
+            ${row.nama}
+            <span class="block font-mono text-[10px] ${row.status === 'Lunas' ? 'text-emerald-500' : 'text-orange-500'}">${row.status}</span>
+          </td>
+          <td class="px-3 py-2 text-zinc-600 dark:text-zinc-400">${row.item}</td>
+          <td class="px-3 py-2 text-right space-x-1">
+            <button onclick="editCrudRow(${row.id})" class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-1 font-mono text-[10px] text-violet-600 dark:text-violet-400 hover:bg-violet-600 hover:text-white transition-colors">Edit</button>
+            <button onclick="deleteCrudRow(${row.id})" class="rounded bg-zinc-100 dark:bg-zinc-800 px-2 py-1 font-mono text-[10px] text-orange-500 hover:bg-orange-500 hover:text-white transition-colors">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function handleCrudSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('crud-edit-id').value;
+      const nama = document.getElementById('crud-nama').value.trim();
+      const item = document.getElementById('crud-item').value.trim();
+      const status = document.getElementById('crud-status').value;
+
+      if (editId) {
+        const idx = crudRecords.findIndex((r) => r.id === Number(editId));
+        if (idx !== -1) {
+          crudRecords[idx] = { id: Number(editId), nama, item, status };
+          showToast('Data diperbarui (update)');
+        }
+      } else {
+        crudRecords.unshift({ id: Date.now(), nama, item, status });
+        showToast('Data disimpan ke state (store)');
+      }
+      resetCrudForm();
+      renderCrudTable();
+    }
+
+    function editCrudRow(id) {
+      const row = crudRecords.find((r) => r.id === id);
+      if (!row) return;
+      document.getElementById('crud-edit-id').value = row.id;
+      document.getElementById('crud-nama').value = row.nama;
+      document.getElementById('crud-item').value = row.item;
+      document.getElementById('crud-status').value = row.status;
+      document.getElementById('crud-submit-btn').textContent = '✓ Perbarui Data (update)';
+      document.getElementById('crud-cancel-btn').classList.remove('hidden');
+    }
+
+    function deleteCrudRow(id) {
+      crudRecords = crudRecords.filter((r) => r.id !== id);
+      renderCrudTable();
+      showToast('Data dihapus (destroy)');
+    }
+
+    function resetCrudForm() {
+      document.getElementById('crud-form').reset();
+      document.getElementById('crud-edit-id').value = '';
+      document.getElementById('crud-submit-btn').textContent = '+ Simpan Data (store)';
+      document.getElementById('crud-cancel-btn').classList.add('hidden');
+    }
+
+    // 10. HALAMAN 3: GRID RAPI ALAT-ALAT PKL + LIGHTBOX SHOW INSIDE
+    const pklToolsData = [
+      {
+        num: '01',
+        name: 'Visual Studio Code',
+        role: 'Code Editor & Integrated Terminal',
+        file: 'images/halaman-hasil-projek/tool-1-vscode.png',
+        desc: 'Lingkungan penulisan kode utama dengan ekstensi PHP Intelephense, Laravel Blade Snippets, Tailwind CSS IntelliSense, serta terminal terintegrasi untuk perintah Artisan.'
+      },
+      {
+        num: '02',
+        name: 'Laragon Local Server',
+        role: 'Runtime Environment & Web Server',
+        file: 'images/halaman-hasil-projek/tool-2-laragon.png',
+        desc: 'Paket lingkungan pengembangan lokal yang menyediakan Apache/Nginx, PHP multi-versi, MySQL database, dan fitur auto virtual host (.test) yang ringan.'
+      },
+      {
+        num: '03',
+        name: 'Composer Dependency Manager',
+        role: 'Package & Library Management',
+        file: 'images/halaman-hasil-projek/tool-3-composer.jpeg',
+        desc: 'Manajer dependensi PHP untuk menginstal framework Laravel, memperbarui package vendor, serta mengatur autoloading class PSR-4.'
+      },
+      {
+        num: '04',
+        name: 'Framework Laravel / PHP',
+        role: 'Back-End MVC & Routing Engine',
+        file: 'images/halaman-hasil-projek/tool-4-laravel.jpeg',
+        desc: 'Framework utama pembangunan aplikasi web dinamis dengan pola arsitektur MVC, proteksi CSRF, autentikasi multi-role, dan Eloquent ORM.'
+      },
+      {
+        num: '05',
+        name: 'MySQL & Perancangan ERD',
+        role: 'Relational Database & Schema Design',
+        file: 'images/halaman-hasil-projek/tool-5-mysql-erd.jpeg',
+        desc: 'Sistem manajemen basis data relasional beserta pemodelan Entity Relationship Diagram (ERD) untuk merancang relasi antar tabel secara akurat.'
+      },
+      {
+        num: '06',
+        name: 'Figma & Git Refactoring',
+        role: 'UI Reference & Version Control',
+        file: 'images/halaman-hasil-projek/tool-6-figma-git.jpeg',
+        desc: 'Digunakan untuk membaca spesifikasi desain antarmuka (UI) dari tim desainer serta menjaga riwayat revisi kode dan code refactoring.'
+      }
+    ];
+
+    function initToolsGrid() {
+      const grid = document.getElementById('tools-showcase-grid');
+      if (!grid) return;
+
+      grid.innerHTML = pklToolsData.map((tool, i) => `
+        <article onclick="openToolLightbox(${i})" class="group dynamic-hover cursor-pointer flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950">
+          <div>
+            <!-- Wadah Gambar Jelas & Rapi dengan Zoom Hover -->
+            <div class="relative aspect-video w-full overflow-hidden border-b border-zinc-200 dark:border-zinc-800 bg-zinc-900">
+              <img src="${tool.file}" alt="${tool.name}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="handleImageFallback(this, 'TOOL ${tool.num}: ${tool.name.toUpperCase()}', '${tool.file}', '${tool.role}')" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+              <span class="absolute top-3 left-3 rounded-lg bg-zinc-950/85 border border-white/10 px-2.5 py-1 font-mono text-[10px] font-bold text-orange-400">
+                TOOL ${tool.num}
+              </span>
+              <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-violet-600/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-white shadow-md backdrop-blur-sm group-hover:bg-orange-500 transition-colors">
+                <i data-lucide="maximize-2" class="h-3 w-3"></i>
+                <span>Lihat Gambar</span>
+              </span>
+            </div>
+
+            <!-- Informasi Alat -->
+            <div class="p-5">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">${tool.role}</span>
+              <h3 class="font-display text-base sm:text-lg font-bold text-zinc-950 dark:text-white mt-1 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
+                ${tool.name}
+              </h3>
+              <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                ${tool.desc}
+              </p>
+            </div>
+          </div>
+
+          <!-- Footer Kartu -->
+          <div class="px-5 py-3 border-t border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-between bg-white/50 dark:bg-zinc-900/40">
+            <code class="font-mono text-[10px] text-zinc-500 truncate max-w-[75%]">${tool.file.split('/').pop()}</code>
+            <span class="font-mono text-[10px] font-bold text-orange-500 group-hover:translate-x-0.5 transition-transform">Preview →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openToolLightbox(idx) {
+      const tool = pklToolsData[idx];
+      const prevIdx = (idx - 1 + pklToolsData.length) % pklToolsData.length;
+      const nextIdx = (idx + 1) % pklToolsData.length;
+
+      document.getElementById('modal-tag').textContent = `Tool ${tool.num} / 06 · ${tool.role}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-4">
+          <div class="relative max-h-[65vh] w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950 flex items-center justify-center">
+            <img src="${tool.file}" alt="${tool.name}" class="max-h-[62vh] w-full object-contain" onerror="handleImageFallback(this, 'TOOL ${tool.num}: ${tool.name.toUpperCase()}', '${tool.file}', '${tool.role}')" />
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div>
+              <code class="text-xs font-mono text-orange-500">${tool.file}</code>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-zinc-950 dark:text-white mt-1">${tool.name}</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${tool.desc}</p>
+            </div>
+            <div class="flex shrink-0 items-center gap-2 pt-1">
+              <button onclick="openToolLightbox(${prevIdx})" class="inline-flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:border-violet-500 transition-colors">
+                ← Prev
+              </button>
+              <button onclick="openToolLightbox(${nextIdx})" class="inline-flex items-center gap-1 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3 py-2 font-mono text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:border-violet-500 transition-colors">
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      showModal();
+    }
+
+    // 11. HALAMAN 3: GALERI HASIL PROJEK BAB 3 (HORIZONTAL SLIDER + FILTER + LIGHTBOX)
+    const evidenceItems = [
+      {
+        id: 1,
+        cat: 'bioskop',
+        catLabel: 'Sistem Bioskop',
+        title: 'Halaman Login Administrator Sistem Bioskop',
+        file: 'images/halaman-hasil-projek/hasil-1-login-admin.png',
+        tech: 'Laravel Auth · CSRF Token · Session',
+        desc: 'Antarmuka autentikasi administrator untuk mengamankan akses pengelolaan jadwal film, studio, dan transaksi tiket bioskop.'
+      },
+      {
+        id: 2,
+        cat: 'bioskop',
+        catLabel: 'Sistem Bioskop',
+        title: 'Dashboard Utama Pengelolaan Tiket Bioskop',
+        file: 'images/halaman-hasil-projek/hasil-2-dashboard-bioskop.png',
+        tech: 'Blade Layout · Eloquent Count · Bootstrap/Tailwind',
+        desc: 'Ringkasan metrik jumlah film tayang, kapasitas studio, serta total transaksi pemesanan tiket secara real-time.'
+      },
+      {
+        id: 3,
+        cat: 'bioskop',
+        catLabel: 'Sistem Bioskop',
+        title: 'Implementasi CRUD Data Pembeli & Jadwal',
+        file: 'images/halaman-hasil-projek/hasil-3-crud-pembeli.png',
+        tech: 'Resource Controller · Validation · MySQL',
+        desc: 'Halaman operasional Create, Read, Update, dan Delete data pembeli tiket lengkap dengan validasi form sisi server.'
+      },
+      {
+        id: 4,
+        cat: 'kamera',
+        catLabel: 'Rental Kamera',
+        title: 'Halaman Beranda & Katalog Kamera (VividGear Studio)',
+        file: 'images/halaman-hasil-projek/hasil-4-rental-home.png',
+        tech: 'Front-End Slicing · Dynamic Catalog Query',
+        desc: 'Tampilan halaman depan penyewaan kamera yang menampilkan katalog unit DSLR/Mirrorless, lensa, serta status ketersediaan unit.'
+      },
+      {
+        id: 5,
+        cat: 'kamera',
+        catLabel: 'Rental Kamera',
+        title: 'Panel Admin Inventaris & Verifikasi Sewa Kamera',
+        file: 'images/halaman-hasil-projek/hasil-5-rental-admin.png',
+        tech: 'Multi-Role Middleware · Status Transaction',
+        desc: 'Dashboard khusus Admin untuk mengelola stok peralatan kamera, memverifikasi pengajuan sewa, dan mencatat pengembalian unit.'
+      },
+      {
+        id: 6,
+        cat: 'kamera',
+        catLabel: 'Rental Kamera',
+        title: 'Dashboard Statistik & Laporan Pendapatan Owner',
+        file: 'images/halaman-hasil-projek/hasil-6-statistik-owner.png',
+        tech: 'ApexCharts · Aggregate Query · Role Owner',
+        desc: 'Visualisasi grafik tren penyewaan bulanan dan rekapitulasi pendapatan khusus hak akses Owner VividGear Studio.'
+      },
+      {
+        id: 7,
+        cat: 'bioskop',
+        catLabel: 'Sistem Bioskop',
+        title: 'Struktur Routing Web & Pemetaan Middleware Laravel',
+        file: 'images/halaman-hasil-projek/hasil-7-routing-web.png',
+        tech: 'routes/web.php · Route Grouping · Refactoring',
+        desc: 'Dokumentasi struktur kode routes/web.php yang mengelompokkan endpoint publik dan terproteksi agar terorganisir dan mudah dipelihara.'
+      }
+    ];
+
+    let filteredEvidence = [...evidenceItems];
+    let currentEvIndex = 0;
+
+    function renderEvidenceStage() {
+      const item = filteredEvidence[currentEvIndex];
+      const imgEl = document.getElementById('ev-main-img');
+      const fallbackEl = document.getElementById('ev-main-fallback');
+
+      // Reset image & fallback
+      imgEl.classList.remove('hidden');
+      fallbackEl.classList.add('hidden');
+      imgEl.onerror = function () {
+        imgEl.classList.add('hidden');
+        fallbackEl.classList.remove('hidden');
+        fallbackEl.innerHTML = createFallbackHTML(item.title.toUpperCase(), item.file, item.tech);
+      };
+      imgEl.src = item.file;
+      imgEl.alt = item.title;
+
+      document.getElementById('ev-badge').textContent = item.catLabel;
+      document.getElementById('ev-counter').textContent = `0${currentEvIndex + 1} / 0${filteredEvidence.length}`;
+      document.getElementById('ev-title').textContent = item.title;
+      document.getElementById('ev-desc').textContent = item.desc;
+      document.getElementById('ev-path').textContent = item.file;
+      document.getElementById('ev-tech').textContent = item.tech;
+
+      // Render Thumbnails
+      const thumbContainer = document.getElementById('ev-thumbnails');
+      thumbContainer.innerHTML = filteredEvidence.map((ev, idx) => `
+        <button onclick="selectEvidence(${idx})" class="text-left rounded-xl border p-2 transition-all ${idx === currentEvIndex ? 'border-violet-600 bg-violet-600/10 ring-1 ring-violet-600' : 'border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 opacity-75 hover:opacity-100'}">
+          <div class="font-mono text-[10px] font-bold ${idx === currentEvIndex ? 'text-violet-600 dark:text-violet-400' : 'text-orange-500'}">0${idx + 1} · ${ev.catLabel}</div>
+          <p class="mt-0.5 text-[11px] font-semibold text-zinc-900 dark:text-zinc-100 line-clamp-1">${ev.title}</p>
+        </button>
+      `).join('');
+    }
+
+    function selectEvidence(idx) {
+      currentEvIndex = idx;
+      renderEvidenceStage();
+    }
+
+    function moveEvidenceSlide(step) {
+      currentEvIndex = (currentEvIndex + step + filteredEvidence.length) % filteredEvidence.length;
+      renderEvidenceStage();
+    }
+
+    function filterEvidence(category) {
+      ['all', 'bioskop', 'kamera'].forEach((cat) => {
+        const btn = document.getElementById('filter-' + cat);
+        if (cat === category) {
+          btn.className = 'ev-filter-btn rounded-lg bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 px-3 py-1.5 font-mono text-xs font-semibold transition-all';
+        } else {
+          btn.className = 'ev-filter-btn rounded-lg px-3 py-1.5 font-mono text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-all';
+        }
+      });
+
+      filteredEvidence = category === 'all'
+        ? [...evidenceItems]
+        : evidenceItems.filter((item) => item.cat === category);
+
+      currentEvIndex = 0;
+      renderEvidenceStage();
+    }
+
+    function openLightbox() {
+      const item = filteredEvidence[currentEvIndex];
+      document.getElementById('modal-tag').textContent = `Lightbox · ${item.catLabel}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-4">
+          <div class="h-72 sm:h-80 w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-950">
+            <img src="${item.file}" alt="${item.title}" class="h-full w-full object-contain" onerror="handleImageFallback(this, '${item.title.toUpperCase()}', '${item.file}', '${item.tech}')" />
+          </div>
+          <div>
+            <code class="text-xs font-mono text-orange-500">${item.file}</code>
+            <h3 class="font-display text-lg font-bold text-zinc-950 dark:text-white mt-1">${item.title}</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `;
+      showModal();
+    }
+
+    // 12. MODAL PANDUAN STRUKTUR FOLDER ASET LOKAL
+    function openAssetModal() {
+      document.getElementById('modal-tag').textContent = 'Struktur Folder Aset Lokal (Siap Deploy Vercel / Netlify)';
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-4 text-xs">
+          <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Seluruh gambar pada portofolio ini menggunakan jalur relatif lokal agar siap di-deploy ke <strong>Vercel</strong> maupun <strong>Netlify</strong>. Letakkan file gambar Anda sesuai struktur direktori berikut:
+          </p>
+          <pre class="rounded-2xl bg-zinc-950 text-zinc-200 p-4 font-mono text-[11px] leading-relaxed overflow-x-auto">├── portofolio_laporan_pkl_king_augustjevyn_v2_3_3.html
+└── images/
+    ├── halaman-utama/
+    │   ├── branding-1.png
+    │   ├── branding-2.png
+    │   ├── branding-3.png
+    │   ├── logo-atrem.jpg
+    │   ├── dok-bioskop.png
+    │   ├── dok-kamera.png
+    │   └── dok-skema-erd.png
+    ├── halaman-profil-industri/
+    │   ├── logo-atrem-detail.jpg
+    │   ├── tempat-industri.png
+    │   ├── projek-uiux-figma.png
+    │   ├── projek-frontend-slicing.png
+    │   ├── projek-backend-laravel.png
+    │   └── struktur-organisasi.png
+    └── halaman-hasil-projek/
+        ├── tool-1-vscode.png
+        ├── tool-2-laragon.png
+        ├── tool-3-composer.png
+        ├── tool-4-laravel.png
+        ├── tool-5-mysql-erd.png
+        ├── tool-6-figma-git.png
+        ├── hasil-1-login-admin.png
+        ├── hasil-2-dashboard-bioskop.png
+        ├── hasil-3-crud-pembeli.png
+        ├── hasil-4-rental-home.png
+        ├── hasil-5-rental-admin.png
+        ├── hasil-6-statistik-owner.png
+        └── hasil-7-routing-web.png</pre>
+        </div>
+      `;
+      showModal();
+    }
+
+    function showModal() {
+      const modal = document.getElementById('universal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function hideModal() {
+      const modal = document.getElementById('universal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeUniversalModal(e) {
+      if (e.target.id === 'universal-modal') hideModal();
+    }
+
+    // 13. SCROLL REVEAL & KEYBOARD SHORTCUTS
+    function initDynamicReveal() {
+      const blocks = document.querySelectorAll('main section > div');
+      blocks.forEach((el) => el.classList.add('reveal-card'));
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.06 });
+
+      blocks.forEach((el) => observer.observe(el));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideModal();
+      }
+    });
+
+    // 14. INITIALIZE ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      const initTasks = [
+        () => switchCodeTab('routes'),
+        () => renderCrudTable(),
+        () => initToolsGrid(),
+        () => renderEvidenceStage(),
+        () => initBrandingAutoSlider(),
+        () => initDynamicReveal(),
+        () => {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        }
+      ];
+      initTasks.forEach((fn) => {
+        try { fn(); } catch (err) { console.error(err); }
+      });
+    });
+  </script>
+</body>
+</html>
